@@ -1,0 +1,36 @@
+.service-card {
+  background:#f4f4f4;
+  padding:20px;
+  border-radius:10px;
+  width:260px;
+  cursor:pointer;
+  transition:0.3s;
+  position:relative;
+}
+
+.service-card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 6px 10px rgba(0,0,0,0.15);
+}
+
+.service-card h3 {
+  color:#0a3d62;
+  margin-bottom:5px;
+}
+
+.service-card .short {
+  color:#555;
+  font-size:0.95em;
+}
+
+.service-details {
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.4s ease;
+  margin-top:10px;
+  font-size:0.95em;
+}
+
+.service-card.active .service-details {
+  max-height:200px;
+}

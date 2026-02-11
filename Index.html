@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motlhabeng Networks</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Segoe UI,Arial,sans-serif}
+
+/* HEADER */
+header{
+  background:#0a3d62;color:white;
+  padding:10px 20px;position:fixed;top:0;width:100%;
+  display:flex;justify-content:space-between;align-items:center;
+  z-index:1000
+}
+.logo img{height:55px;border-radius:10px}
+.hamburger{font-size:30px;cursor:pointer}
+
+/* OVERLAY */
+.overlay{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,.5);display:none;z-index:1500
+}
+
+/* SLIDE MENU */
+.menu{
+  position:fixed;top:0;right:-260px;width:260px;height:100%;
+  background:#0a3d62;padding:30px 20px;
+  transition:.3s;z-index:2000
+}
+.menu.active{right:0}
+.menu a{display:block;color:white;text-decoration:none;font-size:18px;margin:20px 0}
+.close-btn{text-align:right;font-size:26px;cursor:pointer}
+
+/* SECTIONS */
+section{padding:100px 20px;margin-top:60px}
+.hero{background:#0a3d62;color:white;text-align:center;padding:160px 20px}
+h2{text-align:center;color:#0a3d62;margin-bottom:20px}
+
+/* SERVICES */
+.services{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.service-card{
+  background:#f4f4f4;padding:15px;border-radius:10px;
+  width:260px;cursor:pointer;text-align:center;transition:.3s
+}
+.service-card:hover{transform:translateY(-5px)}
+.service-card img{width:100%;height:150px;object-fit:cover;border-radius:8px}
+
+#serviceDetails{
+  display:none;max-width:600px;margin:40px auto;
+  background:#f9f9f9;padding:30px;border-radius:10px;text-align:center
+}
+#serviceDetails img{width:100%;max-height:250px;object-fit:cover;border-radius:10px}
+
+button{
+  background:#0a3d62;color:white;border:none;
+  padding:10px 14px;border-radius:5px;cursor:pointer
+}
+
+/* FORMS */
+form{max-width:500px;margin:30px auto;display:flex;flex-direction:column}
+input,textarea{margin:10px 0;padding:10px;border-radius:5px;border:1px solid #ccc}
+
+/* FOOTER */
+footer{background:#0a3d62;color:white;text-align:center;padding:20px}
+
+/* WHATSAPP */
+.whatsapp-btn{
+  position:fixed;bottom:30px;right:30px;
+  background:#25D366;color:white;
+  width:55px;height:55px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;z-index:3000
+}
+
+/* ADMIN PANEL */
+#adminPanel{
+  display:none;position:fixed;top:80px;right:0;
+  background:white;width:260px;padding:15px;
+  box-shadow:-2px 0 8px rgba(0,0,0,.3);z-index:2600
+}
+#adminPanel h3{color:#0a3d62;margin-bottom:10px}
+
+/* CHATBOT */
+#chatbotBtn{
+  position:fixed;bottom:100px;right:25px;
+  background:#0a3d62;color:white;
+  width:55px;height:55px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;cursor:pointer;z-index:3600
+}
+#chatbot{
+  display:none;position:fixed;bottom:165px;right:25px;
+  width:300px;background:white;border-radius:10px;
+  box-shadow:0 6px 15px rgba(0,0,0,.3);z-index:3700
+}
+#chatHeader{
+  background:#0a3d62;color:white;padding:10px;
+  display:flex;justify-content:space-between
+}
+#chatMessages{height:220px;padding:10px;overflow-y:auto;font-size:14px}
+.bot{color:#0a3d62;margin-bottom:8px}
+.user{text-align:right;margin-bottom:8px}
+#chatInputArea{display:flex;border-top:1px solid #ccc}
+#chatInputArea input{flex:1;padding:8px;border:none}
+#chatInputArea button{background:#0a3d62;color:white;border:none;padding:8px 12px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo"><img src="logo2.png"></div>
+  <div>
+    <span class="hamburger" onclick="toggleMenu()">☰</span>
+    <button onclick="toggleAdminPanel()">Admin</button>
+  </div>
+</header>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="menu" id="menu">
+  <div class="close-btn" onclick="toggleMenu()">✖</div>
+  <a onclick="navigate('home')">Home</a>
+  <a onclick="navigate('services')">Services</a>
+  <a onclick="navigate('quote')">Quote</a>
+  <a onclick="navigate('contact')">Contact</a>
+</div>
+
+<section id="home" class="hero">
+  <h1>Connecting You Seamlessly</h1>
+  <p>Reliable Network Solutions in Limpopo</p>
+</section>
+
+<section id="services">
+<h2>Our Services</h2>
+<div class="services">
+  <div class="service-card" onclick="openService('wifi')">
+    <img src="wifi.png"><h3>Wi-Fi Installation</h3>
+  </div>
+  <div class="service-card" onclick="openService('network')">
+    <img src="network.png"><h3>Network Setup</h3>
+  </div>
+  <div class="service-card" onclick="openService('troubleshoot')">
+    <img src="troubleshooting.png"><h3>Troubleshooting</h3>
+  </div>
+  <div class="service-card" onclick="openService('security')">
+    <img src="security.png"><h3>Network Security</h3>
+  </div>
+</div>
+
+<div id="serviceDetails">
+  <img id="serviceImage">
+  <h3 id="serviceTitle"></h3>
+  <p id="serviceDescription"></p>
+  <strong id="servicePrice"></strong><br><br>
+  <button onclick="closeService()">⬅ Back</button>
+  <button onclick="purchaseService()">🛒 Buy Now</button>
+</div>
+</section>
+
+<section id="quote">
+<h2>Get a Free Quote</h2>
+<form>
+  <input placeholder="Name" required>
+  <input type="email" placeholder="Email" required>
+  <textarea placeholder="Project details"></textarea>
+  <button>Submit</button>
+</form>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p style="text-align:center">
+📞 079 377 2416<br>
+📧 motlhabengsn@gmail.com<br>
+📍 Polokwane, Limpopo
+</p>
+</section>
+
+<footer>&copy; 2026 Motlhabeng Networks</footer>
+
+<a class="whatsapp-btn" href="https://wa.me/2793772416" target="_blank">💬</a>
+
+<div id="adminPanel">
+<h3>Edit Services</h3>
+<input id="adminName" placeholder="Service Name">
+<input id="adminDesc" placeholder="Description">
+<input id="adminPrice" placeholder="Price">
+<input id="adminImg" placeholder="Image filename">
+<button onclick="saveService()">Save</button>
+</div>
+
+<!-- CHATBOT -->
+<div id="chatbotBtn" onclick="toggleChatbot()">🤖</div>
+<div id="chatbot">
+  <div id="chatHeader">Motlhabeng AI <span onclick="toggleChatbot()">✖</span></div>
+  <div id="chatMessages"></div>
+  <div id="chatInputArea">
+    <input id="chatInput" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter')sendMessage()">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+let servicesData={
+wifi:{title:"Wi-Fi Installation",desc:"Complete Wi-Fi setup.",price:"From R850",image:"wifi.png"},
+network:{title:"Network Setup",desc:"Cabling & configuration.",price:"From R1,500",image:"network.png"},
+troubleshoot:{title:"Troubleshooting",desc:"Fix connectivity issues.",price:"From R450",image:"troubleshooting.png"},
+security:{title:"Network Security",desc:"Secure your data.",price:"From R1,200",image:"security.png"}
+};
+
+let menuOpen=false;
+function toggleMenu(){
+menuOpen=!menuOpen;
+menu.classList.toggle("active");
+overlay.style.display=menuOpen?"block":"none";
+}
+function navigate(id){
+toggleMenu();
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+function openService(s){
+document.querySelector(".services").style.display="none";
+serviceDetails.style.display="block";
+serviceImage.src=servicesData[s].image;
+serviceTitle.textContent=servicesData[s].title;
+serviceDescription.textContent=servicesData[s].desc;
+servicePrice.textContent="Price: "+servicesData[s].price;
+currentService=s;
+}
+function closeService(){
+document.querySelector(".services").style.display="flex";
+serviceDetails.style.display="none";
+}
+function toggleAdminPanel(){
+adminPanel.style.display=adminPanel.style.display==="block"?"none":"block";
+}
+function saveService(){
+servicesData[currentService]={
+title:adminName.value,desc:adminDesc.value,
+price:adminPrice.value,image:adminImg.value};
+alert("Service updated");
+}
+function purchaseService(){
+alert("Order request sent!");
+}
+function toggleChatbot(){
+chatbot.style.display=chatbot.style.display==="block"?"none":"block";
+}
+async function sendMessage(){
+  const msg = chatInput.value.trim();
+  if(!msg) return;
+
+  chatMessages.innerHTML += `<div class="user">${msg}</div>`;
+  chatInput.value = "";
+
+  const res = await fetch("YOUR_FIREBASE_FUNCTION_URL", {
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body:JSON.stringify({ message: msg })
+  });
+
+  const data = await res.json();
+  chatMessages.innerHTML += `<div class="bot">${data.reply}</div>`;
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+</script>
+
+</body>
+</html>
+
+

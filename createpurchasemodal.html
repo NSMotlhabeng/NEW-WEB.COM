@@ -1,0 +1,13 @@
+<!-- Purchase Modal -->
+<div id="purchaseModal" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
+background:white; padding:20px; border-radius:10px; box-shadow:0 6px 12px rgba(0,0,0,0.3); z-index:4000; max-width:400px;">
+  <h3 id="purchaseTitle"></h3>
+  <form id="purchaseForm">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Email" required>
+    <input type="tel" placeholder="Phone Number" required>
+    <textarea placeholder="Additional Notes"></textarea>
+    <button type="submit">Confirm Order</button>
+  </form>
+  <button onclick="closePurchase()" style="margin-top:10px; background:#ccc; color:black;">Cancel</button>
+</div>
